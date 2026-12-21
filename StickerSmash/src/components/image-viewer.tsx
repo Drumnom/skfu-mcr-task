@@ -1,12 +1,12 @@
 import { Image, type ImageSource } from 'expo-image';
 import { StyleSheet } from 'react-native';
 
-type Props = { imgSource: ImageSource };
+type Props = { imgSource: ImageSource; selectedImage?: string };
 
-export default function ImageViewer({ imgSource }: Props) {
+export default function ImageViewer({ imgSource, selectedImage }: Props) {
   return (
     <Image
-      source={imgSource}
+      source={selectedImage ? { uri: selectedImage } : imgSource}
       style={styles.preview}
       contentFit="cover"
       accessible

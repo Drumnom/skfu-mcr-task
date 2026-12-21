@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as ImagePicker from 'expo-image-picker';
 
 import Button from '@/components/button';
 import ImageViewer from '@/components/image-viewer';
@@ -7,16 +9,30 @@ import ImageViewer from '@/components/image-viewer';
 const placeholder = require('@/assets/images/background-image.png');
 
 export default function HomeScreen() {
+  const [selectedImage, setSelectedImage] = useState<string>();
+
+  async function pickImageAsync() {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        allowsEditing: true,
+        quality: 1,
+      });
+      if (result.canceled) return;
+      setSelectedImage(result.assets[0].uri);
+    } catch {
+      alert('Не удалось открыть фото. Проверьте доступ к галерее и попробуйте ещё раз.');
+    }
+  }
+
   return (
     <SafeAreaView style={styles.page} edges={['left', 'right', 'top']}>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.editor}>
-          <ImageViewer imgSource={placeholder} />
+          <ImageViewer imgSource={placeholder} selectedImage={selectedImage} />
           <View style={styles.actions}>
-            <Button theme="primary" label="Choose a photo"
-              onPress={() => alert('Вы нажали «Choose a photo».')} />
-            <Button label="Use this photo"
-              onPress={() => alert('Вы нажали «Use this photo».')} />
+            <Button theme="primary" label="Choose a photo" onPress={pickImageAsync} />
+            <Button label="Use this photo" onPress={() => alert('Фото выбрано.')} />
           </View>
         </View>
       </ScrollView>
