@@ -55,7 +55,7 @@ export default function HomeScreen() {
             setFrame({ width: layout.width, height: layout.height })}>
             <ImageViewer imgSource={placeholder} selectedImage={selectedImage} />
             {sticker !== undefined && frame.width > 0 && (
-              <EmojiSticker key={sticker} source={sticker} {...frame} />
+              <EmojiSticker key={`${sticker}-${frame.width}`} source={sticker} {...frame} />
             )}
           </View>
           {showAppOptions ? (
