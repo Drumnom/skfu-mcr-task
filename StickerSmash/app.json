@@ -20,7 +20,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "single",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -31,6 +31,15 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Разрешите StickerSmash сохранять готовые снимки в галерею.",
+          "granularPermissions": [
+            "photo"
+          ]
         }
       ]
     ],

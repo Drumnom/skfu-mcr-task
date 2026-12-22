@@ -16,5 +16,5 @@ export default function ImageViewer({ imgSource, selectedImage }: Props) {
 }
 
 const styles = StyleSheet.create({
-  preview: { width: '100%', aspectRatio: 320 / 440, borderRadius: 18 },
+  preview: { width: '100%', aspectRatio: 320 / 440 },
 });
