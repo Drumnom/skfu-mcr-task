@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 export default function RootLayout() {
@@ -7,6 +8,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerStyle: { backgroundColor: '#25292e' }, headerTintColor: '#fff' }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
+      <StatusBar style="light" />
     </GestureHandlerRootView>
   );
 }
